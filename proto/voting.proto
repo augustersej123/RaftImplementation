@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package voting;
+
+option go_package = "raftimplementation/proto";
+
+service VotingService {
+    rpc CastVote (VoteRequest) returns (VoteResponse);
+    rpc GetResults (ResultsRequest) returns (ResultsResponse);
+}
+
+message VoteRequest {
+    string user = 1;
+    string option = 2;
+}
+
+message VoteResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message ResultsRequest {}
+
+message ResultsResponse {
+    map<string, int32> results = 1;
+}

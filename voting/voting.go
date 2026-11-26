@@ -12,7 +12,7 @@ func NewVotingState() *VotingState {
 	}
 }
 
-func (v *VotingState) CastVote(candidate string) {
+func (v *VotingState) CastVote(user string, candidate string) bool {
 	// Check whether the user has already voted
 	if v.Voters[user] {
 		return false

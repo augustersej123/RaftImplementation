@@ -24,7 +24,7 @@ const (
 type VoteRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	User          string                 `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
-	Option        string                 `protobuf:"bytes,2,opt,name=option,proto3" json:"option,omitempty"`
+	Candidate     string                 `protobuf:"bytes,2,opt,name=candidate,proto3" json:"candidate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -66,17 +66,16 @@ func (x *VoteRequest) GetUser() string {
 	return ""
 }
 
-func (x *VoteRequest) GetOption() string {
+func (x *VoteRequest) GetCandidate() string {
 	if x != nil {
-		return x.Option
+		return x.Candidate
 	}
 	return ""
 }
 
 type VoteResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
-	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	Accepted      bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -111,18 +110,11 @@ func (*VoteResponse) Descriptor() ([]byte, []int) {
 	return file_proto_voting_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *VoteResponse) GetSuccess() bool {
+func (x *VoteResponse) GetAccepted() bool {
 	if x != nil {
-		return x.Success
+		return x.Accepted
 	}
 	return false
-}
-
-func (x *VoteResponse) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
 }
 
 type ResultsRequest struct {
@@ -209,13 +201,12 @@ var File_proto_voting_proto protoreflect.FileDescriptor
 
 const file_proto_voting_proto_rawDesc = "" +
 	"\n" +
-	"\x12proto/voting.proto\x12\x06voting\"9\n" +
+	"\x12proto/voting.proto\x12\x06voting\"?\n" +
 	"\vVoteRequest\x12\x12\n" +
-	"\x04user\x18\x01 \x01(\tR\x04user\x12\x16\n" +
-	"\x06option\x18\x02 \x01(\tR\x06option\"B\n" +
-	"\fVoteResponse\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\x10\n" +
+	"\x04user\x18\x01 \x01(\tR\x04user\x12\x1c\n" +
+	"\tcandidate\x18\x02 \x01(\tR\tcandidate\"*\n" +
+	"\fVoteResponse\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\baccepted\"\x10\n" +
 	"\x0eResultsRequest\"\x8d\x01\n" +
 	"\x0fResultsResponse\x12>\n" +
 	"\aresults\x18\x01 \x03(\v2$.voting.ResultsResponse.ResultsEntryR\aresults\x1a:\n" +

@@ -5,28 +5,30 @@ import (
 	"net"
 
 	pb "raftimplementation/proto"
+	"raftimplementation/raft"
 	"raftimplementation/server"
 
 	"google.golang.org/grpc"
 )
 
 func main() {
-	// Listen for incoming connections on port 50051
+	raftNode, err := raft.NewRaftNode("node1", "localhost:9000")
+	if err != nil {
+		log.Fatalf("Failed to start Raft node: %v", err)
+	}
+	defer raftNode.Shutdown()
+
 	lis, err := net.Listen("tcp", ":50051")
 	if err != nil {
 		log.Fatalf("Failed to listen: %v", err)
 	}
 
-	// Create a new gRPC server
 	grpcServer := grpc.NewServer()
-
-	// Create and register our voting service
-	votingServer := server.NewVotingServer()
+	votingServer := server.NewVotingServer(raftNode)
 	pb.RegisterVotingServiceServer(grpcServer, votingServer)
 
-	log.Println("Voting server listening on port 50051")
+	log.Println("Voting server listening on :50051 (Raft on :9000)")
 
-	// Start serving incoming requests
 	if err := grpcServer.Serve(lis); err != nil {
 		log.Fatalf("Failed to serve: %v", err)
 	}

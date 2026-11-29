@@ -4,22 +4,25 @@ import (
 	"context"
 
 	pb "raftimplementation/proto"
-	"raftimplementation/voting"
+	"raftimplementation/raft"
 )
 
 type VotingServer struct {
 	pb.UnimplementedVotingServiceServer
-	State *voting.VotingState
+	RaftNode *raft.RaftNode
 }
 
-func NewVotingServer() *VotingServer {
+func NewVotingServer(node *raft.RaftNode) *VotingServer {
 	return &VotingServer{
-		State: voting.NewVotingState(),
+		RaftNode: node,
 	}
 }
 
 func (s *VotingServer) CastVote(ctx context.Context, req *pb.VoteRequest) (*pb.VoteResponse, error) {
-	accepted := s.State.CastVote(req.User, req.Candidate)
+	accepted, err := s.RaftNode.CastVote(req.User, req.Candidate)
+	if err != nil {
+		return nil, err
+	}
 
 	return &pb.VoteResponse{
 		Accepted: accepted,
@@ -27,7 +30,7 @@ func (s *VotingServer) CastVote(ctx context.Context, req *pb.VoteRequest) (*pb.V
 }
 
 func (s *VotingServer) GetResults(ctx context.Context, req *pb.ResultsRequest) (*pb.ResultsResponse, error) {
-	results := s.State.GetResults()
+	results := s.RaftNode.GetResults()
 	protoResults := make(map[string]int32)
 
 	for candidate, votes := range results {
